@@ -61,13 +61,13 @@ def build():
     # labels
     sx, sy = P(31.40, 34.350)
     o.append('<text x="%.0f" y="%.0f" transform="rotate(-50 %.0f %.0f)" text-anchor="middle" direction="rtl" '
-             'font-family="Heebo, sans-serif" font-weight="700" font-size="19" letter-spacing="1.5" fill="#54472E">רצועת עזה</text>' % (sx, sy, sx, sy))
+             'font-family="Heebo, sans-serif" font-weight="700" font-size="19" fill="#54472E">רצועת עזה</text>' % (sx, sy, sx, sy))
     mx, my = P(31.47, 34.30)
-    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Frank Ruhl Libre, serif" font-style="italic" font-weight="700" font-size="21" letter-spacing="2" fill="#2F5568">הים התיכון</text>' % (mx, my))
+    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Frank Ruhl Libre, serif" font-style="italic" font-weight="700" font-size="21" fill="#2F5568">הים התיכון</text>' % (mx, my))
     ex, ey = P(31.16, 34.27)
-    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="700" font-size="15" letter-spacing="1" fill="#5A5547">מצרים</text>' % (ex+8, ey))
+    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="700" font-size="15" fill="#5A5547">מצרים</text>' % (ex+8, ey))
     ix, iy = P(31.33, 34.56)
-    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Frank Ruhl Libre, serif" font-weight="700" font-size="30" letter-spacing="6" fill="#16313F" opacity=".16">ישראל</text>' % (ix-6, iy))
+    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Frank Ruhl Libre, serif" font-weight="700" font-size="30" fill="#16313F" opacity=".16">ישראל</text>' % (ix-6, iy))
     # north arrow
     o.append('<g transform="translate(40 52)"><path d="M0 -26 L9 6 L0 0 L-9 6 Z" fill="#16313F"/><text y="26" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="700" font-size="14" fill="#16313F">צפון</text></g>')
     # scale bar (5 km)
