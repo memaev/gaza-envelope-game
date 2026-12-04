@@ -14,6 +14,9 @@ npm run build      # static site in dist/
 npm run preview    # serve the built site
 ```
 
+Live at https://memaev.github.io/gaza-envelope-game/. Every push to `main` builds and deploys it
+(`.github/workflows/deploy.yml`).
+
 ## Layout
 
 | Screen | Layout |
