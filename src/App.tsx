@@ -11,8 +11,8 @@ import { useCardDrag } from './useCardDrag';
 /** A drop counts for the nearest unsolved pin within this many px of the ghost centre. */
 const DROP_RADIUS = 46;
 const SHAKE_MS = 700;
-/** Matches the dialog's CSS fade-out (dlgOut .35s, starting at 2.65s). */
-const DIALOG_MS = 3000;
+/** Matches the dialog's CSS fade-out (dlgOut .35s, starting at 5.65s). */
+const DIALOG_MS = 6000;
 
 /**
  * The id of the pin (matching `selector`) whose centre is nearest to a viewport point, within `radius`.

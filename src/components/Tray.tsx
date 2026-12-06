@@ -20,7 +20,7 @@ interface Props {
 
 function statusText(s: GameState, activeId: string | null, done: boolean): string {
   if (done) return 'כל הכבוד! חשפתם את כל הסיפורים. אפשר ללחוץ על כרטיסייה כדי לקרוא שוב.';
-  if (s.msg === 'wrong' && s.wrong) return `לא כאן, נסו שוב. רמז: ${placeById(s.wrong.card).hint}`;
+  if (s.msg === 'wrong' && s.wrong) return `טעות. אנא נסה שוב. רמז: ${placeById(s.wrong.card).hint}`;
   if (activeId) {
     const p = placeById(activeId);
     return `${shortName(p)} – רמז: ${p.hint}`;

@@ -19,11 +19,11 @@ export function WrongDialog({ place, onClose }: { place: Place; onClose: () => v
         <span className="wrongicon">
           <XIcon />
         </span>
-        <h3>לא כאן!</h3>
+        <h3>טעות. אנא נסה שוב</h3>
         <p>הכרטיסייה “{place.name}” לא שייכת לנקודה הזאת.</p>
         <p className="hintline">רמז: {place.hint}</p>
         <button type="button" className="dlgbtn" onClick={onClose}>
-          ננסה שוב
+          הבנתי
         </button>
         <span className="dlgbar" aria-hidden="true">
           <i />
