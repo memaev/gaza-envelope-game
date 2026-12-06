@@ -1,4 +1,5 @@
 import logo from '../assets/southern-command-logo.webp';
+import { MapIcon } from './icons';
 
 interface Props {
   found: number;
@@ -27,6 +28,7 @@ export function Header({ found, total, onRestart }: Props) {
           </div>
         </div>
         <button type="button" className="btn" onClick={onRestart}>
+          <MapIcon />
           משחק חדש
         </button>
       </div>

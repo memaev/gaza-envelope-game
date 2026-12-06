@@ -37,45 +37,68 @@ gaza = gaza_coast + egypt_border[1:] + fence[::-1][1:]
 egypt = [(31.283,34.10),(31.283,34.20),(31.290,34.217)] + egypt_border[1:] + [(31.0,34.3745),(31.0,34.10)]
 # fix: egypt polygon starts at left edge coast, goes along border, down to bottom
 
+def fields(seed=7, n=700):
+    """Scattered field patches and a few tracks, giving the land the farmland look of the mockup."""
+    import random
+    r = random.Random(seed)
+    greens = ["#8E9A5B", "#A3AA6A", "#7C8C4E", "#B5B07A"]
+    o = []
+    for _ in range(n):
+        x, y = r.uniform(-20, 580), r.uniform(-20, 730)
+        w, h, a = r.uniform(6, 22), r.uniform(5, 16), r.uniform(-60, 60)
+        o.append('<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f" transform="rotate(%.0f %.0f %.0f)" fill="%s" opacity="%.2f"/>'
+                 % (x, y, w, h, a, x, y, r.choice(greens), r.uniform(.14, .36)))
+    for _ in range(8):
+        x, y = r.uniform(0, 560), r.uniform(0, 710)
+        d = "M%.0f %.0f" % (x, y)
+        for _ in range(4):
+            x, y = x + r.uniform(-90, 90), y + r.uniform(-90, 90)
+            d += " L%.0f %.0f" % (x, y)
+        o.append('<path d="%s" fill="none" stroke="#C9B585" stroke-width="1.6" opacity=".8"/>' % d)
+    return "".join(o)
+
 def build():
     o = []
     o.append('<svg viewBox="0 0 560 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="מפה סכמטית של עוטף עזה: הים התיכון ממערב, רצועת עזה במרכז, והיישובים לאורך הגדר">')
     o.append('<defs>'
-             '<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-             '<rect width="8" height="8" fill="#F6DCC8"/><line x1="0" y1="0" x2="0" y2="8" stroke="#E6B995" stroke-width="2.2"/></pattern>'
+             '<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">'
+             '<rect width="8" height="8" fill="#E9B872"/><line x1="0" y1="0" x2="0" y2="8" stroke="#C98E48" stroke-width="1.6"/></pattern>'
              '<pattern id="waves" width="46" height="18" patternUnits="userSpaceOnUse">'
-             '<path d="M0 9 Q11.5 3 23 9 T46 9" fill="none" stroke="#8FC6DA" stroke-width="1.4"/></pattern>'
-             '</defs>')
-    o.append('<rect width="560" height="710" fill="#A8D8E8"/>')
+             '<path d="M0 9 Q11.5 3 23 9 T46 9" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="1.4"/></pattern>'
+             '<linearGradient id="sea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#174C78"/><stop offset="1" stop-color="#2C78A8"/></linearGradient>'
+             '<clipPath id="landclip"><path d="%s"/></clipPath>'
+             '</defs>' % path(land))
+    o.append('<rect width="560" height="710" fill="url(#sea)"/>')
     o.append('<rect width="560" height="710" fill="url(#waves)" opacity=".7"/>')
     # shoreline halo + land
-    o.append('<path d="%s" fill="none" stroke="#D5EEF4" stroke-width="18" stroke-linejoin="round" opacity=".75"/>' % path(land))
-    o.append('<path d="%s" fill="#EFF2CF"/>' % path(land))
-    o.append('<path d="%s" fill="#F2DEB0"/>' % path(egypt))
+    o.append('<path d="%s" fill="none" stroke="#6FC0E2" stroke-width="14" stroke-linejoin="round" opacity=".8"/>' % path(land))
+    o.append('<path d="%s" fill="#E6D6AE"/>' % path(land))
+    o.append('<g clip-path="url(#landclip)">%s</g>' % fields())
+    o.append('<path d="%s" fill="#CFA067"/>' % path(egypt))
     o.append('<path d="%s" fill="url(#hatch)"/>' % path(gaza))
-    o.append('<path d="%s" fill="none" stroke="#A89A78" stroke-width="1.4" stroke-linejoin="round"/>' % path(gaza))
+    o.append('<path d="%s" fill="none" stroke="#9C6A30" stroke-width="1.4" stroke-linejoin="round"/>' % path(gaza))
     # israel-egypt border (dotted)
-    o.append('<path d="%s" fill="none" stroke="#8E846C" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/>' % path(isr_egypt, False))
+    o.append('<path d="%s" fill="none" stroke="#3A2E1A" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>' % path(isr_egypt, False))
     # fence line
-    o.append('<path d="%s" fill="none" stroke="#4E4430" stroke-width="2.4" stroke-dasharray="7 4" stroke-linejoin="round"/>' % path(fence, False))
+    o.append('<path d="%s" fill="none" stroke="#2A2418" stroke-width="2.6" stroke-dasharray="7 4" stroke-linejoin="round"/>' % path(fence, False))
     # labels
     sx, sy = P(31.40, 34.350)
     o.append('<text x="%.0f" y="%.0f" transform="rotate(-50 %.0f %.0f)" text-anchor="middle" direction="rtl" '
-             'font-family="Heebo, sans-serif" font-weight="700" font-size="19" fill="#54472E">רצועת עזה</text>' % (sx, sy, sx, sy))
+             'font-family="Heebo, sans-serif" font-weight="700" font-size="22" fill="#4A2E10">רצועת עזה</text>' % (sx, sy, sx, sy))
     mx, my = P(31.47, 34.30)
-    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Frank Ruhl Libre, serif" font-style="italic" font-weight="700" font-size="21" fill="#2F5568">הים התיכון</text>' % (mx, my))
+    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">הים התיכון</text>' % (mx, my))
     ex, ey = P(31.16, 34.27)
-    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="700" font-size="15" fill="#5A5547">מצרים</text>' % (ex+8, ey))
+    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="700" font-size="16" fill="#4A3418">מצרים</text>' % (ex+8, ey))
     ix, iy = P(31.33, 34.56)
-    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Frank Ruhl Libre, serif" font-weight="700" font-size="30" fill="#16313F" opacity=".16">ישראל</text>' % (ix-6, iy))
+    o.append('<text x="%.0f" y="%.0f" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="800" font-size="34" fill="#3A3020" opacity=".8">ישראל</text>' % (ix-6, iy))
     # north arrow
-    o.append('<g transform="translate(40 52)"><path d="M0 -26 L9 6 L0 0 L-9 6 Z" fill="#16313F"/><text y="26" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="700" font-size="14" fill="#16313F">צפון</text></g>')
+    o.append('<g transform="translate(40 52)"><path d="M0 -26 L9 6 L0 0 L-9 6 Z" fill="#FFFFFF"/><text y="26" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">צפון</text></g>')
     # scale bar (5 km)
     km5 = 5 * KX * (1/(111.32*0.8538))
     x1 = 540 - km5
-    o.append('<g transform="translate(0 684)"><path d="M%.1f 0 V-7 H540 V0" fill="none" stroke="#16313F" stroke-width="2"/>'
-             '<path d="M%.1f -3.5 H540" stroke="#16313F" stroke-width="2"/>'
-             '<text x="%.1f" y="-13" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="500" font-size="13" fill="#16313F">5 ק״מ</text></g>' % (x1, x1, (x1+540)/2))
+    o.append('<g transform="translate(0 684)"><path d="M%.1f 0 V-7 H540 V0" fill="none" stroke="#2A2418" stroke-width="2.4"/>'
+             '<path d="M%.1f -3.5 H540" stroke="#2A2418" stroke-width="2.4"/>'
+             '<text x="%.1f" y="-13" text-anchor="middle" direction="rtl" font-family="Heebo, sans-serif" font-weight="500" font-size="13" fill="#2A2418">5 ק״מ</text></g>' % (x1, x1, (x1+540)/2))
     o.append('</svg>')
     return "".join(o)
 

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent, UIEvent } from 'react';
 import { placeById, shortName, typeClass, type GameState, type Sheet } from '../game';
-import { CheckIcon, GripIcon } from './icons';
+import { CheckIcon, ChevronIcon } from './icons';
 
 const SHEETS: Sheet[] = ['peek', 'mid', 'full'];
 const SWIPE = 24;
@@ -129,8 +129,8 @@ export function Tray({ state: s, dragId, dragMoving, onCardPointerDown, onCardCl
               ) : (
                 <>
                   <span className="cname">{shortName(p)}</span>
-                  <span className="grip" aria-hidden="true">
-                    <GripIcon />
+                  <span className="chev" aria-hidden="true">
+                    <ChevronIcon />
                   </span>
                 </>
               )}

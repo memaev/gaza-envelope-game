@@ -39,12 +39,14 @@ card floats 64px above the finger so the pin stays visible. Tap a card, then a p
 | `src/App.tsx` | Wires state, drag, timers and components |
 | `src/components/` | Header (with the logo), Panel, GameMap, Tray (bottom sheet), WrongDialog, StoryOverlay |
 | `src/index.css` | All styles, including the phone portrait/landscape layouts |
+| `src/assets/landscape.jpg` | The landscape strip (tree, fields, watchtower) along the bottom of the card shelf |
 | `src/assets/map.svg` | The schematic map, inlined at runtime |
 | `tools/mapsvg.py` | Generates the map: `python3 tools/mapsvg.py > src/assets/map.svg` |
 
 ## Common changes
 
 - **Add or edit a place:** edit `src/data.ts`. Pin position comes from `lat`/`lon` (real coordinates). `nudge` shifts a pin by a few % of the map only where it would overlap a neighbour on a phone (Re'im/forest, Mahmoud/Bibas, Steel Division/Africa). `lpos` (`r`, `l`, `t`, `b`, `bl`) is which side its label appears on; `label` is the short name for the map, card and hint line.
+- **Palette:** olive / parchment / sand, set in `:root` and the "colour layer" section of `src/index.css`. Map colours live in `tools/mapsvg.py` (regenerate the SVG after changing them).
 - **Type colours:** CSS variables `--site`, `--monument`, `--lookout`, `--forest` in `src/index.css`; types map to classes in `TYPE_CLASS` in `src/game.ts`.
 - **Map frame:** 34.23–34.61°E, 31.128–31.54°N (`LON0`/`LAT1`/spans in both `tools/mapsvg.py` and `src/game.ts`; keep them in sync). The 560x710 aspect ratio (`0.789`) is baked into the CSS.
 
