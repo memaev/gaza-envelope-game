@@ -37,7 +37,7 @@ card floats 64px above the finger so the pin stays visible. Tap a card, then a p
 | `src/game.ts` | Game state and reducer, pin projection, type colours |
 | `src/useCardDrag.ts` | Pointer drag with touch hold-to-pick-up |
 | `src/App.tsx` | Wires state, drag, timers and components |
-| `src/components/` | Header (with the logo), Panel, GameMap, Tray (bottom sheet), WrongDialog, StoryOverlay |
+| `src/components/` | Intro (opening screen: what the game is about and the rules), Header (with the logo), Panel, GameMap, Tray (bottom sheet), WrongDialog, StoryOverlay |
 | `src/index.css` | All styles, including the phone portrait/landscape layouts |
 | `src/assets/landscape.jpg` | The landscape strip (tree, fields, watchtower) along the bottom of the card shelf |
 | `src/assets/map.svg` | The schematic map, inlined at runtime |

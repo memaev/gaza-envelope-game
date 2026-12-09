@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useReducer, useRef } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { GameMap } from './components/GameMap';
 import { Header } from './components/Header';
+import { Intro } from './components/Intro';
 import { Panel } from './components/Panel';
 import { StoryOverlay } from './components/StoryOverlay';
 import { Tray } from './components/Tray';
@@ -35,6 +36,7 @@ function nearestPin(root: HTMLElement | null, selector: string, x: number, y: nu
 
 export default function App() {
   const [s, dispatch] = useReducer(reducer, undefined, freshState);
+  const [intro, setIntro] = useState(true);
   const mapRef = useRef<HTMLDivElement>(null);
 
   const hitTest = useCallback((x: number, y: number) => {
@@ -64,6 +66,7 @@ export default function App() {
 
   const closeReveal = useCallback(() => dispatch({ type: 'closeReveal' }), []);
   const closeDialog = useCallback(() => dispatch({ type: 'closeDialog' }), []);
+  const closeIntro = useCallback(() => setIntro(false), []);
 
   const total = s.order.length;
   const found = Object.keys(s.placed).length;
@@ -122,6 +125,8 @@ export default function App() {
       {s.reveal && (
         <StoryOverlay key={s.reveal} place={placeById(s.reveal)} done={found === total} onClose={closeReveal} />
       )}
+
+      {intro && <Intro onStart={closeIntro} />}
     </div>
   );
 }
