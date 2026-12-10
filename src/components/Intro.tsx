@@ -53,8 +53,6 @@ export function Intro({ onStart }: { onStart: () => void }) {
             </ol>
           </section>
 
-          <p className="note">המפה סכמטית: המיקומים בה מקורבים והיא אינה בקנה מידה מדויק.</p>
-
           <button type="button" className="btn introstart" ref={startRef} onClick={onStart}>
             יוצאים לדרך
             <ChevronIcon />
