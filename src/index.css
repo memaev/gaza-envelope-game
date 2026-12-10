@@ -11,6 +11,7 @@ button{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
 .titles{display:flex;flex-direction:column;gap:2px;min-width:0}
 .logo{width:58px;height:58px;flex:none;border-radius:50%;box-shadow:0 0 0 2px var(--ink),3px 4px 0 rgba(207,90,38,.3)}
+.logo2{width:66px;height:66px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--accentDark)}
 .brand h1{margin:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:36px;line-height:1.1;color:var(--ink)}
 .topright{display:flex;align-items:center;gap:14px}
@@ -166,9 +167,6 @@ button{font:inherit;color:inherit}
 .introbody{display:flex;flex-direction:column;gap:18px;padding:20px 24px 22px}
 .introbody h2{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accentDark)}
 .introbody p{margin:0 0 8px;font-size:14.5px;line-height:1.6}
-.introquote{margin:4px 0;text-align:center}
-.introquote p{margin:0;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:20px;line-height:1.2;color:var(--oliveDark)}
-.introquote cite{display:block;margin-top:0;font-style:normal;font-size:12px;color:var(--ink2)}
 .introbody p.introcall{margin:0;font-weight:700;color:var(--oliveDark)}
 .introbody ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
 .introbody li{counter-increment:s;position:relative;padding-right:36px;font-size:14.5px;line-height:1.55}
@@ -184,6 +182,7 @@ button{font:inherit;color:inherit}
   .intro{padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
   .introhead{padding:12px 16px;gap:10px}
   .introhead .logo{width:44px;height:44px}
+  .introhead .logo2{width:52px;height:52px}
   .introhead h1{font-size:22px}
   .introbody{padding:16px 16px 20px;gap:16px}
   .introbody p,.introbody li{font-size:14px}
@@ -230,6 +229,7 @@ button{font:inherit;color:inherit}
   .top{margin:0;padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));border-radius:0 0 18px 18px;gap:8px;flex-wrap:nowrap}
   .brand{gap:8px}
   .logo{width:38px;height:38px}
+  .logo2{width:46px;height:46px}
   .brand h1{white-space:nowrap}
   .brand h1{font-size:22px}
   .kicker{display:none}
@@ -275,11 +275,15 @@ button{font:inherit;color:inherit}
   }
 }
 
-/* very narrow phones (320-400px wide): keep the header on one line */
-@media (max-width:400px){
+/* narrow phones (320-500px wide): keep the header on one line */
+@media (max-width:500px){
   .brand h1{font-size:20px}
-  .logo{width:34px;height:34px}
+  .brand{gap:6px}
+  .logo{width:32px;height:32px}
+  .logo2{width:38px;height:38px}
   .topright{gap:8px}
+  .top .btn{width:44px;padding:0;justify-content:center}
+  .btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .progress{min-width:78px}
   .progress b{font-size:12px}
   .btn{padding:0 10px;font-size:13px}
@@ -287,6 +291,7 @@ button{font:inherit;color:inherit}
 }
 /* 320px phones: no room for the progress text; the shelf header still shows how many are left */
 @media (max-width:350px){
+  .brand h1{font-size:18px}
   .progress{min-width:48px}
   .progress b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
@@ -300,6 +305,7 @@ button{font:inherit;color:inherit}
   .brand{gap:8px}
   .brand h1{font-size:20px;white-space:nowrap}
   .logo{width:34px;height:34px}
+  .logo2{width:42px;height:42px}
   .stage{display:block;padding:8px 0 0 max(14px,env(safe-area-inset-right));padding-inline-end:12px}
   .panel{display:none}
   .map{width:calc(var(--mh) * 0.789);min-width:0;margin:0;border-radius:14px}

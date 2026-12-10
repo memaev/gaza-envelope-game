@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import mashanLogo from '../assets/mashan-logo.png';
 import logo from '../assets/southern-command-logo.webp';
 import { ChevronIcon } from './icons';
 
@@ -25,6 +26,7 @@ export function Intro({ onStart }: { onStart: () => void }) {
       <div className="introbox">
         <div className="introhead">
           <img className="logo" src={logo} alt="סמל פיקוד הדרום" width="250" height="250" />
+          <img className="logo2" src={mashanLogo} alt="סמל משא״ן פד״ם" width="192" height="192" />
           <h1 id="intro-title">על המשחק</h1>
         </div>
 
@@ -36,10 +38,6 @@ export function Intro({ onStart }: { onStart: () => void }) {
               המשחק מאגד נקודות ציון, אתרי הנצחה וסיפורי מורשת בגזרה שחשוב שנזכור, נכיר ונשמר - מקומות המחברים בין אדם לאדמה,
               בין משימה לרוח ובין עבר להווה.
             </p>
-            <blockquote className="introquote">
-              <p>״כִּי הָאָדָם עֵץ הַשָּׂדֶה״</p>
-              <cite>(דברים כ׳, י״ט)</cite>
-            </blockquote>
             <p className="introcall">תלמדו, תחקרו ותיהנו!</p>
           </section>
 
