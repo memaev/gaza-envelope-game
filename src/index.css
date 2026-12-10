@@ -186,7 +186,6 @@ button{font:inherit;color:inherit}
   .introhead{padding:12px 16px;gap:10px}
   .introhead .logo{width:44px;height:44px}
   .introhead h1{font-size:22px}
-  .introhead .kicker{display:block;font-size:12px}
   .introbody{padding:16px 16px 20px;gap:16px}
   .introbody p,.introbody li{font-size:14px}
 }
