@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import logo from '../assets/southern-command-logo.webp';
-import { PLACES } from '../data';
 import { ChevronIcon } from './icons';
 
 /** The opening screen: what the game is about and how to play. */
@@ -26,19 +25,22 @@ export function Intro({ onStart }: { onStart: () => void }) {
       <div className="introbox">
         <div className="introhead">
           <img className="logo" src={logo} alt="סמל פיקוד הדרום" width="250" height="250" />
-          <div className="titles">
-            <span className="kicker">משחק התאמה: מקום וסיפור</span>
-            <h1 id="intro-title">מפת עוטף עזה</h1>
-          </div>
+          <h1 id="intro-title">על המשחק</h1>
         </div>
 
         <div className="introbody">
           <section>
-            <h2>על מה המשחק</h2>
+            <p>באוקטובר 2026 ציינו בפיקוד הדרום שלוש שנים למלחמת התקומה, בשבוע זיכרון ומורשת שבו השתתפו כ-5,000 משרתים.</p>
+            <p>מתוך ההבנה כי מרחב העוטף הוא לא רק זירת משימה, אלא גם מרחב אנושי וערכי, נולד המשחק ״משבר נצמיח תקומה״.</p>
             <p>
-              במשחק תכירו {PLACES.length} מקומות בעוטף עזה: אתרי הנצחה, אנדרטאות, מצפים ויער. מאחורי כל מקום יש סיפור הקשור
-              ל־7 באוקטובר.
+              המשחק מאגד נקודות ציון, אתרי הנצחה וסיפורי מורשת בגזרה שחשוב שנזכור, נכיר ונשמר - מקומות המחברים בין אדם לאדמה,
+              בין משימה לרוח ובין עבר להווה.
             </p>
+            <blockquote className="introquote">
+              <p>״כִּי הָאָדָם עֵץ הַשָּׂדֶה״</p>
+              <cite>(דברים כ׳, י״ט)</cite>
+            </blockquote>
+            <p className="introcall">תלמדו, תחקרו ותיהנו!</p>
           </section>
 
           <section>
