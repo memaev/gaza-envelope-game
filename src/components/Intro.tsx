@@ -3,13 +3,6 @@ import logo from '../assets/southern-command-logo.webp';
 import { PLACES } from '../data';
 import { ChevronIcon } from './icons';
 
-const TYPES = [
-  { cls: 't-site', name: 'אתר הנצחה' },
-  { cls: 't-monument', name: 'אנדרטה' },
-  { cls: 't-lookout', name: 'מצפה' },
-  { cls: 't-forest', name: 'יער' },
-];
-
 /** The opening screen: what the game is about and how to play. */
 export function Intro({ onStart }: { onStart: () => void }) {
   const startRef = useRef<HTMLButtonElement>(null);
@@ -43,12 +36,8 @@ export function Intro({ onStart }: { onStart: () => void }) {
           <section>
             <h2>על מה המשחק</h2>
             <p>
-              עוטף עזה הוא האזור שלאורך הגבול עם רצועת עזה: קיבוצים, מושבים, שדות ויערות. ב־7 באוקטובר 2023 הותקף האזור,
-              ויישוביו, בסיסיו ודרכיו היו לזירת קרבות.
-            </p>
-            <p>
-              היום פזורים באזור אתרי הנצחה, אנדרטאות, מצפים ויער. כל מקום מספר סיפור על האנשים שהיו שם ועל מה שקרה בו. במשחק
-              תכירו {PLACES.length} מקומות כאלה ואת הסיפורים שלהם.
+              במשחק תכירו {PLACES.length} מקומות בעוטף עזה: אתרי הנצחה, אנדרטאות, מצפים ויער. מאחורי כל מקום יש סיפור הקשור
+              ל־7 באוקטובר.
             </p>
           </section>
 
@@ -60,17 +49,6 @@ export function Intro({ onStart }: { onStart: () => void }) {
               <li>בחרתם נכון? הכרטיסייה מסתובבת ומגלה את הסיפור שמאחורי המקום.</li>
               <li>טעיתם? יופיע רמז שיעזור לכם לנסות שוב.</li>
             </ol>
-          </section>
-
-          <section>
-            <h2>סוגי המקומות</h2>
-            <div className="introtypes">
-              {TYPES.map((t) => (
-                <span key={t.cls} className={`ctype ${t.cls}`}>
-                  {t.name}
-                </span>
-              ))}
-            </div>
           </section>
 
           <p className="note">המפה סכמטית: המיקומים בה מקורבים והיא אינה בקנה מידה מדויק.</p>
