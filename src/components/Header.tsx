@@ -16,7 +16,7 @@ export function Header({ found, total, onRestart }: Props) {
         <img className="logo2" src={mashanLogo} alt="סמל משא״ן פד״ם" width="192" height="192" />
         <div className="titles">
           <span className="kicker">משחק התאמה: מקום וסיפור</span>
-          <h1>מפת עוטף עזה</h1>
+          <h1>מפת הנגב המערבי</h1>
         </div>
       </div>
       <div className="topright">

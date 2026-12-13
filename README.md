@@ -1,4 +1,4 @@
-# מפת עוטף עזה – Gaza Envelope matching game
+# מפת הנגב המערבי – Gaza Envelope matching game
 
 A Hebrew (RTL) matching game: a schematic map of the Gaza envelope with unlabeled "?" pins and a shelf of
 place cards for 11 memorial sites, monuments and lookouts. Content and photos come from the document
