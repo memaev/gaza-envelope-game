@@ -1,3 +1,4 @@
+import mashanLogo from '../assets/mashan-logo.png';
 import logo from '../assets/southern-command-logo.webp';
 import { MapIcon } from './icons';
 
@@ -12,6 +13,7 @@ export function Header({ found, total, onRestart }: Props) {
     <header className="top">
       <div className="brand">
         <img className="logo" src={logo} alt="סמל פיקוד הדרום" width="250" height="250" />
+        <img className="logo2" src={mashanLogo} alt="סמל משא״ן פד״ם" width="192" height="192" />
         <div className="titles">
           <span className="kicker">משחק התאמה: מקום וסיפור</span>
           <h1>מפת עוטף עזה</h1>
@@ -29,7 +31,7 @@ export function Header({ found, total, onRestart }: Props) {
         </div>
         <button type="button" className="btn" onClick={onRestart}>
           <MapIcon />
-          משחק חדש
+          <span className="btn-label">משחק חדש</span>
         </button>
       </div>
     </header>
