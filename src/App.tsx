@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { GameMap } from './components/GameMap';
+import { track } from './analytics';
 import { Header } from './components/Header';
 import { Intro } from './components/Intro';
 import { Panel } from './components/Panel';
@@ -66,10 +67,28 @@ export default function App() {
 
   const closeReveal = useCallback(() => dispatch({ type: 'closeReveal' }), []);
   const closeDialog = useCallback(() => dispatch({ type: 'closeDialog' }), []);
-  const closeIntro = useCallback(() => setIntro(false), []);
-
   const total = s.order.length;
   const found = Object.keys(s.placed).length;
+
+  const startedAt = useRef(0);
+  const startGame = useCallback((source: 'intro' | 'restart') => {
+    startedAt.current = Date.now();
+    track('game_start', { source });
+  }, []);
+  const closeIntro = useCallback(() => {
+    setIntro(false);
+    startGame('intro');
+  }, [startGame]);
+
+  useEffect(() => {
+    if (s.wrong) track('wrong_attempt', { card: s.wrong.card, pin: s.wrong.pin });
+  }, [s.wrong]);
+  useEffect(() => {
+    if (found === total && startedAt.current) {
+      track('game_complete', { mistakes: s.mistakes, duration_sec: Math.round((Date.now() - startedAt.current) / 1000), places: total });
+      startedAt.current = 0;
+    }
+  }, [found, total, s.mistakes]);
   const ghost = drag && placeById(drag.id);
 
   return (
@@ -79,7 +98,9 @@ export default function App() {
         total={total}
         onRestart={() => {
           cancel();
+          if (startedAt.current) track('game_restart', { found, mistakes: s.mistakes });
           dispatch({ type: 'restart' });
+          startGame('restart');
         }}
       />
 
